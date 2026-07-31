@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坦克动荡</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="864" height="620"></canvas>
+
+    <!-- 主菜单 / 暂停 / 胜利 覆盖层 -->
+    <div id="overlay">
+      <div id="menu" class="panel">
+        <h1 class="title">坦 克 动 荡</h1>
+        <p class="subtitle">炮弹撞墙会反弹！小心别被自己的炮弹击中</p>
+
+        <div id="loading">正在加载素材…</div>
+
+        <div id="modeList" class="modes hidden">
+          <button data-mode="2p">双人对战<small>P1：WASD + Q　P2：方向键 + M</small></button>
+          <button data-mode="3p">三人对战<small>再加一个鼠标操控玩家</small></button>
+          <button data-mode="ai-simple" class="ai">人机 · 简单<small>对战 AI「莱卡」</small></button>
+          <button data-mode="ai-normal" class="ai">人机 · 普通<small>对战 AI「莱卡」</small></button>
+          <button data-mode="ai-hard" class="ai">人机 · 困难<small>噩梦级「莱卡」</small></button>
+          <button data-mode="2p-ai">双人混战AI<small>两名玩家 + 一只「莱卡」</small></button>
+        </div>
+
+        <div class="help">
+          <table>
+            <tr><td><b>P1</b></td><td>W 前进 / S 后退 / A、D 转向 / Q 开炮</td></tr>
+            <tr><td><b>P2</b></td><td>↑ 前进 / ↓ 后退 / ←、→ 转向 / M 开炮</td></tr>
+            <tr><td><b>P3</b></td><td>鼠标移动坦克，左键开炮</td></tr>
+            <tr><td><b>通用</b></td><td>Esc 暂停　·　先得 3 分获胜</td></tr>
+          </table>
+          <br>
+          <b>道具：</b>追踪弹 <b>追</b> · 散弹 <b>散</b> · 防护盾 <b>盾</b> · 加速 <b>速</b> · 速射 <b>连</b> · 隐形 <b>隐</b>
+          <br>
+          撞到墙上的炮弹会 <b>反弹</b>——反弹回来的炮弹也能炸死你自己！
+        </div>
+
+        <div class="credits">
+          游戏参考 4399《坦克动荡》（TankTrouble）玩法 ·
+          美术素材：<a href="https://kenney.nl/assets/top-down-tanks-remastered" target="_blank">Kenney.nl Top-down Tanks（CC0 协议）</a>
+        </div>
+      </div>
+
+      <div id="pause" class="panel hidden">
+        <h2>游 戏 暂 停</h2>
+        <button id="resumeBtn">继续游戏</button>
+        <button id="quitBtn">返回主菜单</button>
+      </div>
+
+      <div id="victory" class="panel hidden">
+        <h2>🏆 胜 利 🏆</h2>
+        <div class="big" id="victoryName">P1</div>
+        <div>率先拿到 3 分，本场对局结束！</div>
+        <br>
+        <button id="againBtn">再来一局</button>
+        <button id="victoryMenuBtn">返回主菜单</button>
+      </div>
+    </div>
+
+    <div id="muteBtn">🔊</div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
