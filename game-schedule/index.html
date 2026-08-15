@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日做游戏</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="dateLine">—</p>
+        <h1>每日做游戏</h1>
+      </div>
+      <div class="top-right">
+        <div class="streak" id="streakBox" title="只计算你安排了要做游戏的日子">
+          <span class="streak-num" id="streakNum">0</span>
+          <span class="streak-label">天连续坐下</span>
+        </div>
+        <button type="button" class="text-btn" id="settingsBtn">改时间</button>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-main">
+        <p class="kicker" id="heroKicker">今天</p>
+        <h2 id="heroTitle">还没有安排</h2>
+        <p class="hero-desc" id="heroDesc"></p>
+        <p class="hero-time" id="heroTime"></p>
+        <div class="hero-actions" id="heroActions"></div>
+      </div>
+      <div class="timer-card" id="timerCard" hidden>
+        <p class="timer-label" id="timerLabel">专注中</p>
+        <p class="timer-digits" id="timerDigits">00:00</p>
+        <div class="timer-actions">
+          <button type="button" class="ghost-btn" id="pauseBtn">暂停</button>
+          <button type="button" class="ghost-btn" id="resetBtn">重来</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>今天这几件</h3>
+        <ul class="checks" id="checkList"></ul>
+        <label class="note-label" for="noteInput">做完写一句，给明天看</label>
+        <textarea id="noteInput" rows="3" maxlength="200" placeholder="例如：默认进人机简单，链接能直接玩。"></textarea>
+        <div class="row-btns">
+          <button type="button" class="primary-btn" id="doneBtn">今天做完了</button>
+          <button type="button" class="text-btn" id="restBtn">今天休息</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>本周晚上</h3>
+        <ol class="week" id="weekList"></ol>
+        <p class="hint">点某一天可以改那天做什么、几点开始。</p>
+      </article>
+    </section>
+
+    <section class="card log-card">
+      <h3>最近留下的</h3>
+      <ul class="logs" id="logList"></ul>
+    </section>
+  </div>
+
+  <noscript><p style="padding:16px">请用浏览器打开这个文件（Chrome 或 Edge）。</p></noscript>
+  <div class="overlay" id="wizard">
+    <form class="sheet" id="wizardForm">
+      <p class="eyebrow">第一次用</p>
+      <h2>你通常什么时候做游戏？</h2>
+      <p class="sheet-lead">这是你电脑上的本地日程，不联网。先定一块每天守得住的时间，节奏可以以后再改。</p>
+
+      <div class="fields">
+        <label>开始
+          <input type="time" id="wizStart" value="20:00" required>
+        </label>
+        <label>时长（分钟）
+          <input type="number" id="wizMinutes" value="90" min="20" max="240" step="5" required>
+        </label>
+      </div>
+
+      <p class="field-label">这几天做</p>
+      <div class="day-pills" id="wizDays"></div>
+
+      <label class="check-row">
+        <input type="checkbox" id="wizTemplate" checked>
+        <span>按一周节奏排每天做什么：做切片 → 打磨 → 要反馈 → 只改一处 → 复盘</span>
+      </label>
+
+      <button type="submit" class="primary-btn wide">开始用</button>
+    </form>
+  </div>
+
+  <div class="overlay" id="settings" hidden>
+    <form class="sheet wide-sheet" id="settingsForm">
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">安排</p>
+          <h2>每天的时间和任务</h2>
+        </div>
+        <button type="button" class="text-btn" id="closeSettings">关闭</button>
+      </div>
+      <p class="sheet-lead">时间短一点、每天都出现，比周末爆肝更有用。周四默认是把网页发给人玩。</p>
+      <div class="settings-days" id="settingsDays"></div>
+      <div class="row-btns">
+        <button type="submit" class="primary-btn">保存</button>
+        <button type="button" class="text-btn" id="resetTemplate">恢复一周节奏</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="overlay" id="dayEdit" hidden>
+    <form class="sheet" id="dayEditForm">
+      <p class="eyebrow" id="dayEditLabel">改这一天</p>
+      <h2 id="dayEditTitle">星期一</h2>
+      <label class="check-row">
+        <input type="checkbox" id="editEnabled" checked>
+        <span>这天要做游戏</span>
+      </label>
+      <div class="fields">
+        <label>开始
+          <input type="time" id="editStart" value="20:00">
+        </label>
+        <label>时长（分钟）
+          <input type="number" id="editMinutes" value="90" min="20" max="240" step="5">
+        </label>
+      </div>
+      <label>做什么
+        <select id="editFocus"></select>
+      </label>
+      <div class="row-btns">
+        <button type="submit" class="primary-btn">好</button>
+        <button type="button" class="text-btn" id="cancelDayEdit">取消</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+每日做游戏
+============
+
+上次让你去 GitHub 网页里找文件，那一步不好用。改成下面两种，在你自己电脑上做。
+
+方法一（推荐）：粘贴到 PowerShell
+  1. 电脑上打开「Windows PowerShell」
+  2. 把 install-to-desktop.ps1 里从 $d = 开始的整段一次粘贴，再回车
+  3. 不要一行一行敲。桌面会有 schedule.html 和 game-time.ics
+  4. 再双击 game-time.ics，导入系统日历（每天晚上 8 点提醒）
+
+方法二：你已经有这个文件夹时
+  双击「放到桌面.bat」
+
+日历文件 game-time.ics 才会真正占用你电脑上的每天 20:00-21:30。
+schedule.html 是每天打开后看「今天做什么、计时、打卡」的页面。
