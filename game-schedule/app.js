@@ -129,7 +129,7 @@ function streakCount() {
   for (let i = 0; i < 400; i++) {
     const plan = state.days[dowFromDate(cursor)];
     const entry = state.logs[cursor];
-    if (!plan.enabled) {
+    if (!plan || !plan.enabled) {
       cursor = addDays(cursor, -1);
       continue;
     }
@@ -144,16 +144,18 @@ function streakCount() {
 }
 
 async function loadState() {
-  try {
-    const res = await fetch("/api/state", { cache: "no-store" });
-    if (res.ok) {
-      usingServer = true;
-      const data = await res.json();
-      state = { ...emptyState(), ...data };
-      return;
+  if (location.protocol !== "file:") {
+    try {
+      const res = await fetch("/api/state", { cache: "no-store" });
+      if (res.ok) {
+        usingServer = true;
+        const data = await res.json();
+        state = { ...emptyState(), ...data };
+        return;
+      }
+    } catch (_) {
+      /* no local server */
     }
-  } catch (_) {
-    /* file:// or no server */
   }
   const raw = localStorage.getItem(STORAGE_KEY);
   if (raw) {
@@ -304,7 +306,7 @@ function renderLogs() {
     const log = state.logs[iso];
     if (log.status === "pending" && !log.note) return;
     const li = document.createElement("li");
-    const plan = state.days[dowFromDate(iso)];
+    const plan = state.days[dowFromDate(iso)] || { focus: "free" };
     const name = (FOCUS[plan.focus] || FOCUS.free).name;
     const tag = log.status === "done" ? "做完" : log.status === "rest" ? "休息" : "进行中";
     li.innerHTML = `<strong>${iso.slice(5)} · ${tag}</strong>　${name}${log.note ? " — " + escapeHtml(log.note) : ""}`;
@@ -465,7 +467,12 @@ function markRest() {
 
 function openDayEdit(dow) {
   editingDow = dow;
-  const plan = state.days[dow];
+  const plan = state.days[dow] || {
+    enabled: true,
+    start: "20:00",
+    minutes: 90,
+    focus: "free",
+  };
   document.getElementById("dayEdit").hidden = false;
   document.getElementById("dayEditTitle").textContent = `星期${WEEKDAYS[dow - 1]}`;
   document.getElementById("editEnabled").checked = plan.enabled;
